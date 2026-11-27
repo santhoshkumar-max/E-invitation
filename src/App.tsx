@@ -171,7 +171,7 @@ export const App: React.FC = () => {
   // Controlled screen transition: locks for 800ms so 1 scroll = 1 screen move
   const goToScreen = (newScreen: number) => {
     if (isTransitioningRef.current) return;
-    const clamped = Math.max(1, Math.min(newScreen, 5));
+    const clamped = Math.max(1, Math.min(newScreen, 4));
     if (clamped === screenRef.current) return;
 
     // Immediately lock transition so fast scroll momentum CANNOT skip screens
@@ -583,38 +583,7 @@ export const App: React.FC = () => {
           />
         </div>
 
-        {/* SLIDE 2: Screen 4 (Engagement Ceremony - RM Mahal) */}
-        <div className="w-full h-full relative overflow-hidden flex-shrink-0 flex items-center justify-center bg-[#0e0202]">
-          <img
-            src="/assets/screen4.png"
-            alt=""
-            aria-hidden="true"
-            className="absolute inset-0 w-full h-full object-cover blur-2xl opacity-40 scale-105 pointer-events-none"
-          />
-          <img
-            src="/assets/screen4.png"
-            alt="Engagement Ceremony - RM Mahal"
-            className="relative z-10 event-card-img pointer-events-none"
-          />
-
-          {/* Interactive Google Maps Button for RM Mahal */}
-          <a
-            href="https://www.google.com/maps/place/RM+Mahal/@9.9159096,78.0960821,17z/data=!3m1!4b1!4m6!3m5!1s0x3b00cf8382cfb0f1:0x50ea67118ea98590!8m2!3d9.9159096!4d78.0960821!16s%2Fg%2F11v9_3c5p5?entry=ttu&g_ep=EgoyMDI2MTEwMy4wIKXMDSoASAFQAw%3D%3D"
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={(e) => e.stopPropagation()}
-            aria-label="View RM Mahal on Google Maps"
-            title="Open RM Mahal in Google Maps"
-            className="absolute left-1/2 -translate-x-1/2 top-[65.56%] -translate-y-1/2 w-[min(32.42vh,86vw)] h-[5.34vh] rounded-full z-20 cursor-pointer transition-all duration-300 hover:scale-[1.03] active:scale-[0.97] border border-transparent hover:border-[#fbbf24]/50 hover:bg-[#fbbf24]/10 hover:shadow-[0_0_24px_rgba(251,191,36,0.5)] group pointer-events-auto"
-          >
-            <span className="sr-only">View on Google Maps</span>
-            <span className="absolute inset-0 rounded-full overflow-hidden pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-              <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-out" />
-            </span>
-          </a>
-        </div>
-
-        {/* SLIDE 3: Screen 5 (Wedding Ceremony - Latha Mahal) */}
+        {/* SLIDE 2: Screen 4 (Wedding Ceremony - Latha Mahal) */}
         <div className="w-full h-full relative overflow-hidden flex-shrink-0 flex items-center justify-center bg-[#0e0202]">
           <img
             src="/assets/screen5.png"
@@ -678,7 +647,7 @@ export const App: React.FC = () => {
 
       {/* Discreet Luxury Floating Right Dots (No black buttons, clean 6px gold dots) */}
       <div className="fixed right-3 sm:right-5 top-1/2 -translate-y-1/2 z-30 flex flex-col items-center gap-3 pointer-events-auto">
-        {[1, 2, 3, 4, 5].map((idx) => {
+        {[1, 2, 3, 4].map((idx) => {
           const isActive = idx === screen;
           return (
             <button
